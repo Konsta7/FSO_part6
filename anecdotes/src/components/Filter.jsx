@@ -1,8 +1,9 @@
 import React from 'react'
-import { useAnecdoteActions } from '../store'
+import useAnecdoteStore, { useAnecdoteActions } from '../store'
 
 const Filter = () => {
   const setFilter = useAnecdoteActions().setFilter
+  const filter = useAnecdoteStore(state => state.filter)
 
   const handleChange = (event) => {
     setFilter(event.target.value)

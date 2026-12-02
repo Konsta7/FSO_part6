@@ -8,8 +8,7 @@ const AnecdoteList = () => {
   const remove = useAnecdoteActions().remove
 
   const visibleAnecdotes = anecdotes
-    .filter((anecdote) => anecdote.content.toLowerCase().includes(filter.toLowerCase()))
-    .toSorted((a, b) => b.votes - a.votes)
+  .filter((anecdote) => anecdote.content.toLowerCase().includes(filter.toLowerCase()))
 
   return (
     <div>

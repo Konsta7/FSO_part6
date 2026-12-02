@@ -3,6 +3,8 @@ import { create } from 'zustand'
 import anecdoteService from './services/anecdotes'
 
 const getId = () => (100000 * Math.random()).toFixed(0)
+const sortByVotes = anecdotes =>
+  [...anecdotes].sort((a, b) => b.votes - a.votes)
 
 const useAnecdoteStore = create((set) => ({
   notification: '',
@@ -11,7 +13,7 @@ const useAnecdoteStore = create((set) => ({
   actions: {
     initialize: async () => {
       const anecdotes = await anecdoteService.getAll()
-      set(() => ({ anecdotes }))
+      set(() => ({ anecdotes: sortByVotes(anecdotes) }))
     },
     vote: async (id) => {
       const anecdote = useAnecdoteStore.getState().anecdotes.find(n => n.id === id)
@@ -22,7 +24,7 @@ const useAnecdoteStore = create((set) => ({
       )
 
       set(state => ({
-        anecdotes: state.anecdotes.map(n => n.id === id ? updated : n),
+        anecdotes: sortByVotes(state.anecdotes.map(n => n.id === id ? updated : n)),
         notification: `you voted '${anecdote.content}'`
       }))
 
@@ -33,7 +35,7 @@ const useAnecdoteStore = create((set) => ({
     add: async (content) => {
       const newAnecdote = await anecdoteService.createNew(content)
       set(state => ({ 
-        anecdotes: state.anecdotes.concat(newAnecdote),
+        anecdotes: sortByVotes(state.anecdotes.concat(newAnecdote)),
         notification: `a new anecdote was succesfully created: '${newAnecdote.content}'`
       }))
 
@@ -56,3 +58,5 @@ export const useFilter = () => useAnecdoteStore((state) => state.filter)
 export const useNotification = () => useAnecdoteStore((state) => state.notification)
 export const useAnecdoteActions = () => useAnecdoteStore((state) => state.actions)
 export { getId }
+
+export default useAnecdoteStore

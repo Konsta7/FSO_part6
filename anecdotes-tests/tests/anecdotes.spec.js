@@ -48,6 +48,29 @@ test.describe("Anecdotes", () => {
     await expect(page.getByText(initialAnecdotes[0].content)).toBeVisible()
   })
 
+  test("1 state is initialized with anecdotes returned by the backend", async ({ page }) => {
+    for (const anecdote of initialAnecdotes) {
+      const item = anecdoteItem(page, anecdote.content)
+      await expect(item).toBeVisible()
+      await expect(item).toContainText(`has ${anecdote.votes}`)
+    }
+
+    const anecdoteTexts = await page.getByRole("button", { name: "vote" })
+      .locator("..")
+      .locator("..")
+      .allTextContents()
+    
+    const voteCounts = anecdoteTexts
+      .map(text => {
+        const match = text.match(/has (\d+)/)
+        return match ? parseInt(match[1]) : 0
+      })
+    
+    for (let i = 1; i < voteCounts.length; i++) {
+      expect(voteCounts[i]).toBeLessThanOrEqual(voteCounts[i - 1])
+    }
+  })
+
   test("2 voting increments an anecdote's vote count", async ({ page }) => {
     const content = "Make it work, then make it fast"
     await expect(anecdoteItem(page, content)).toContainText("has 0")
