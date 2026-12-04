@@ -15,7 +15,7 @@ const App = () => {
   }
 
   if(isError) {
-    return <div>anecdote service not available due to problems in the server</div>
+    return <div>anecdote service not available due to problems in server</div>
   }
 
   return (
@@ -23,7 +23,7 @@ const App = () => {
       <h2>anecdotes app</h2>
       <form onSubmit={addAnecdote}>
         <input name="anecdote" />
-        <button type="submit">add</button>
+        <button type="submit">create</button>
       </form>
       {anecdotes.map((anecdote) => (
         <li key={anecdote.id}>
