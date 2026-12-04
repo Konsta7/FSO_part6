@@ -1,14 +1,11 @@
 import { useAnecdotes } from './hooks/useAnecdotes'
+import AnecdoteForm from './components/AnecdoteForm'
+import Notification from './components/Notification'
+import useNotify from './hooks/useNotify'
 
 const App = () => {
   const { anecdotes, isPending, isError, addAnecdote: addAnecdoteToServer, updateAnecdote } = useAnecdotes()
-
-  const addAnecdote = async (event) => {
-    event.preventDefault()
-    const content = event.target.anecdote.value
-    event.target.reset()
-    addAnecdoteToServer(content)
-  }
+  const { showNotification } = useNotify()
 
   if (isPending) {
     return <div>loading data...</div>
@@ -20,16 +17,15 @@ const App = () => {
 
   return (
     <div>
-      <h2>anecdotes app</h2>
-      <form onSubmit={addAnecdote}>
-        <input name="anecdote" />
-        <button type="submit">create</button>
-      </form>
+      <h1>Anecdote App</h1>
+      <Notification />
+      <AnecdoteForm addAnecdote={addAnecdoteToServer} />
       {anecdotes.map((anecdote) => (
         <li key={anecdote.id}>
           <strong>{anecdote.content}</strong> has {anecdote.votes} votes
           <button onClick={() => {
-              updateAnecdote({ ...anecdote, votes: anecdote.votes + 1 })}}>
+              updateAnecdote({ ...anecdote, votes: anecdote.votes + 1 })
+              showNotification(`anecdote '${anecdote.content}' voted`)}}>
             vote
           </button>
         </li>

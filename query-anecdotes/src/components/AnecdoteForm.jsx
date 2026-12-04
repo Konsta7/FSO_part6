@@ -1,9 +1,13 @@
-const AnecdoteForm = () => {
+import useNotify from '../hooks/useNotify'
+
+const AnecdoteForm = (props) => {
+  const { showNotification } = useNotify()
   const onCreate = (event) => {
     event.preventDefault()
     const content = event.target.anecdote.value
     event.target.reset()
-    addAnecdoteToServer(content)
+    props.addAnecdote(content)
+    showNotification(`anecdote '${content}' created`)
   }
 
   return (
